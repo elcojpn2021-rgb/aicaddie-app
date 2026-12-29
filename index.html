@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>プレミアムAIキャディ</title>
+<title>3秒AIキャディ</title>
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
@@ -395,6 +395,28 @@ input[type=range]::-moz-range-thumb{
 /* small helpers */
 .hint{font-size:11px;color:#9a927c;margin-top:2px;}
 footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;}
+
+.hero,#photo-extract,#approach-form,.mode-tab[data-mode="approach"],.diagram-wrap,.gone,.section .hint,#profile-body .desc,#unlock-panel .desc,#long-form h2,#short-form h2{display:none!important;}
+.section{padding-top:8px;padding-bottom:8px;}
+.field{margin-bottom:8px;}
+.row2{display:block;}
+.topbar{display:flex;gap:8px;padding:10px 22px;}
+.topbar button,.bgrp button,.close-btn{min-height:46px;border:2px solid var(--green);border-radius:10px;background:#fff;color:var(--green);font:700 15px sans-serif;padding:0 2px;}
+.topbar button{flex:1;}
+.bgrp{display:grid;gap:6px;}
+.bgrp button.on{background:var(--green);color:#fff;}
+.hazard-block .label{font-size:17px;}
+.hazard-block .bgrp{margin-bottom:6px;}
+#profile-section,#records-section{display:none!important;}
+#profile-section.show,#records-section.show{display:block!important;position:fixed;inset:0;z-index:50;overflow-y:auto;background:#f4efe2;padding-top:calc(12px + env(safe-area-inset-top));}
+#profile-toggle,#records-toggle{display:none!important;}
+.club-table select[data-f="name"]{width:66px;}
+.club-table .rm{display:flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;}
+.club-table input[type=number]{width:64px;font-size:16px;}
+.add-wrap{position:relative;}
+.add-wrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;}
+.ok-btn{width:100%;min-height:52px;margin-top:10px;border:0;border-radius:12px;background:var(--green);color:#fff;font:700 17px sans-serif;}
+.close-btn{width:100%;margin-bottom:12px;}
 </style>
 </head>
 <body>
@@ -402,8 +424,14 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
 
   <div class="hero">
     <p class="eyebrow">3-Second AI Caddy</p>
-    <h1>プレミアムAIキャディ</h1>
+    <h1>3秒AIキャディ</h1>
     <p>残り距離とハザードを入れるだけ。番手・強さ・狙いどころ・理由を、あなたの飛距離とクセで即提案します。</p>
+  </div>
+
+  <div class="topbar">
+    <button type="button" data-open="profile">👤 マイプロフィール</button>
+    <button type="button" data-open="records">📋 記録</button>
+    <button type="button" id="code-btn">🔑 コード</button>
   </div>
 
   <!-- PROFILE -->
@@ -486,15 +514,16 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
 
   <!-- MODE TABS -->
   <div class="mode-tabs">
-    <div class="mode-tab active" data-mode="long">ロングホール<br>(2打目以降)</div>
-    <div class="mode-tab" data-mode="short">ショートホール<br>(ティーショット) <span class="lock-icon" style="display:none;">🔒</span></div>
+    <div class="mode-tab active" data-mode="long">ロング</div>
+    <div class="mode-tab" data-mode="short">ショート <span class="lock-icon" style="display:none;">🔒</span></div>
     <div class="mode-tab" data-mode="approach">アプローチ<br>(100yd以内) <span class="lock-icon" style="display:none;">🔒</span></div>
   </div>
 
   <!-- UNLOCK PANEL -->
   <div class="section" id="unlock-panel" style="display:none;">
     <h2><span class="num">🔒</span>有料機能</h2>
-    <p class="desc">ショートホール・アプローチは有料機能です。お持ちのコードまたはアクセスキーを入力してください。</p>
+    <p class="desc">ショートホールは有料機能です。お持ちのコードまたはアクセスキーを入力してください。</p>
+    <p style="font-size:14px;line-height:1.8;">スタンダード：ロング15回・ショート5回／日<br>ゴールド：ロング30回・ショート15回／日<br>有効期間3ヶ月(買取)</p>
     <div class="field">
       <input type="text" id="unlock-input" placeholder="例: AICD-XXXXXXXX / AK-XXXXXXXXXX">
     </div>
@@ -521,12 +550,12 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
     <div class="field">
       <label>ピンまでの残り距離</label>
       <div class="slider-field">
-        <input type="range" id="l-dist" min="100" max="250" step="5" value="250" style="--fill:100%">
+        <input type="range" id="l-dist" min="30" max="300" step="5" value="150" style="--fill:44.4%">
         <div class="slider-value"><span id="l-dist-val">150</span>yd</div>
       </div>
     </div>
     <div class="row2">
-      <div class="field">
+      <div class="field gone">
         <label>ライ</label>
         <select id="l-lie">
           <option>フェアウェイ</option><option>ラフ</option><option>芝少なめ</option><option>バンカー</option>
@@ -540,22 +569,22 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
       </div>
     </div>
     <div class="row2">
-      <div class="field">
+      <div class="field gone">
         <label>風向き</label>
         <select id="l-wind-dir">
           <option>なし</option><option>アゲンスト(向かい)</option><option>フォロー(追い)</option><option>左から右</option><option>右から左</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field gone">
         <label>風の強さ</label>
         <select id="l-wind-str"><option>弱</option><option>中</option><option>強</option></select>
       </div>
     </div>
-    <div class="field">
+    <div class="field gone">
       <label>グリーン形状</label>
       <select id="l-green-size"><option>広い</option><option>狭い</option><option>横長</option><option>縦長</option></select>
     </div>
-    <div class="field">
+    <div class="field gone">
       <label>ピン位置</label>
       <select id="l-pin-pos"><option>中央</option><option>手前</option><option>奥</option><option>右</option><option>左</option></select>
     </div>
@@ -571,7 +600,7 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
     <div class="field">
       <label>ピンまでの距離</label>
       <div class="slider-field">
-        <input type="range" id="s-dist" min="100" max="220" step="5" value="150" style="--fill:41.6%">
+        <input type="range" id="s-dist" min="100" max="300" step="5" value="150" style="--fill:25%">
         <div class="slider-value"><span id="s-dist-val">150</span>yd</div>
       </div>
     </div>
@@ -601,19 +630,19 @@ footer.note{padding:16px 22px 40px;font-size:11px;color:#8a8371;line-height:1.7;
       </div>
     </div>
     <div class="row2">
-      <div class="field">
+      <div class="field gone">
         <label>風向き</label>
         <select id="s-wind-dir">
           <option>なし</option><option>アゲンスト(向かい)</option><option>フォロー(追い)</option><option>左から右</option><option>右から左</option>
         </select>
       </div>
-      <div class="field">
+      <div class="field gone">
         <label>風の強さ</label>
         <select id="s-wind-str"><option>弱</option><option>中</option><option>強</option></select>
       </div>
     </div>
     <div class="row2">
-      <div class="field">
+      <div class="field gone">
         <label>グリーンの形状</label>
         <select id="s-green-size"><option>広い</option><option>狭い</option><option>横長</option><option>縦長</option></select>
       </div>
@@ -759,16 +788,25 @@ function distanceOptions(min, max, step, selected){
 
 const clubRows = document.getElementById("club-rows");
 
+const CLUB_CARRY = {"Dr":210,"2W":200,"3W":195,"4W":190,"5W":180,"7W":170,"9W":160,"2U":190,"3U":180,"4U":170,"5U":160,"6U":150,"7U":140,"2I":185,"3I":175,"4I":170,"5I":160,"6I":150,"7I":140,"8I":130,"9I":120,"PW":110,"AW":100,"46°":105,"48°":100,"50°":95,"52°":90,"54°":85,"56°":80,"SW":80,"58°":75,"60°":70,"62°":60,"64°":50};
+function clubOptions(name){
+  const names = Object.keys(CLUB_CARRY);
+  if(!names.includes(name)) names.unshift(name);
+  return names.map(n => `<option value="${escapeHtml(n)}"${n === name ? " selected" : ""}>${escapeHtml(n)}</option>`).join("");
+}
+const TRASH_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="pointer-events:none"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>';
+function sortClubs(){ profile.clubs.sort((a,b) => (b.carry - a.carry) || (b.run - a.run)); }
+
 function renderClubs(){
   clubRows.innerHTML = "";
   profile.clubs.forEach((c, i) => {
     const tr = document.createElement("tr");
     tr.innerHTML = `
-      <td><input type="text" data-i="${i}" data-f="name" value="${c.name}"></td>
-      <td><select data-i="${i}" data-f="carry">${distanceOptions(30,260,5,c.carry)}</select></td>
-      <td><select data-i="${i}" data-f="run">${distanceOptions(0,30,5,c.run)}</select></td>
+      <td><select data-i="${i}" data-f="name">${clubOptions(c.name)}</select></td>
+      <td><input type="number" inputmode="numeric" min="0" max="350" data-i="${i}" data-f="carry" value="${c.carry}"></td>
+      <td><input type="number" inputmode="numeric" min="0" max="50" data-i="${i}" data-f="run" value="${c.run}"></td>
       <td class="use-cell"><input type="checkbox" data-i="${i}" data-f="use" ${c.use ? "checked":""}></td>
-      <td><button class="rm" data-i="${i}" type="button">✕</button></td>
+      <td><button class="rm" data-i="${i}" type="button" aria-label="削除">${TRASH_ICON}</button></td>
     `;
     clubRows.appendChild(tr);
   });
@@ -784,8 +822,14 @@ clubRows.addEventListener("input", e => {
 clubRows.addEventListener("change", e => {
   const i = e.target.dataset.i, f = e.target.dataset.f;
   if(i===undefined) return;
+  if(f==="name"){
+    const c = profile.clubs[i];
+    c.name = e.target.value;
+    if(c.isNew){ c.carry = CLUB_CARRY[c.name] || c.carry; }
+    saveProfile(); renderClubs(); return;
+  }
   if(f==="use"){ profile.clubs[i].use = e.target.checked; }
-  else if(f==="carry" || f==="run"){ profile.clubs[i][f] = Number(e.target.value||0); }
+  else if(f==="carry" || f==="run"){ profile.clubs[i][f] = Number(e.target.value||0); delete profile.clubs[i].isNew; }
   else return;
   saveProfile();
 });
@@ -796,9 +840,30 @@ clubRows.addEventListener("click", e => {
     saveProfile(); renderClubs();
   }
 });
-document.getElementById("add-club").onclick = () => {
-  profile.clubs.push({name:"クラブ", carry:100, run:5, use:true});
+const addBtn = document.getElementById("add-club");
+const addWrap = document.createElement("div");
+addWrap.className = "add-wrap";
+addBtn.before(addWrap);
+const addSel = document.createElement("select");
+addSel.setAttribute("aria-label", "追加するクラブ");
+addSel.innerHTML = '<option value="">クラブを選択</option>' + Object.keys(CLUB_CARRY).map(n => `<option value="${n}">${n}</option>`).join("");
+addWrap.append(addBtn, addSel);
+addSel.addEventListener("change", () => {
+  const name = addSel.value;
+  if(!name) return;
+  profile.clubs.push({name, carry:CLUB_CARRY[name], run:5, use:true, isNew:true});
+  addSel.value = "";
   saveProfile(); renderClubs();
+  clubRows.lastElementChild.scrollIntoView({block:"nearest"});
+});
+const okBtn = document.createElement("button");
+okBtn.type = "button"; okBtn.className = "ok-btn"; okBtn.textContent = "確定";
+addWrap.after(okBtn);
+okBtn.onclick = () => {
+  profile.clubs.forEach(c => delete c.isNew);
+  sortClubs(); saveProfile(); renderClubs();
+  okBtn.textContent = "✓ 並べ替えました";
+  setTimeout(() => { okBtn.textContent = "確定"; }, 1500);
 };
 
 document.querySelectorAll(".chips").forEach(group => {
@@ -926,11 +991,10 @@ function buildHazardWrap(containerId, count){
           <option value="">なし</option>
           <option value="バンカー">バンカー</option>
           <option value="池">池</option>
-          <option value="木">木</option>
+          
         </select>
         <select class="hz-pos" data-i="${i}">
-          <option value="左">左</option>
-          <option value="右">右</option>
+          <option value="左">左</option><option value="右">右</option><option value="両サイド">両サイド</option><option value="中央">中央</option>
         </select>
       </div>
       <div class="hz-dist-row">
@@ -956,16 +1020,13 @@ function buildHazardWrap(containerId, count){
   wrap.addEventListener("change", e => {
     if(e.target.classList.contains("hz-type")){
       const i = e.target.dataset.i;
-      const posSel = wrap.querySelector(`.hz-pos[data-i="${i}"]`);
-      const list = e.target.value === "木" ? ["右","左","中"] : e.target.value === "バンカー" ? ["左","右","中央"] : ["左","右"];
-      posSel.innerHTML = list.map(o => `<option value="${o}">${o}</option>`).join("");
-    }
+          }
     renderDiagram();
   });
   return wrap;
 }
-const hazardWrap = buildHazardWrap("l-hazards", 3);
-const hazardWrapShort = buildHazardWrap("s-hazards", 2);
+const hazardWrap = buildHazardWrap("l-hazards", 1);
+const hazardWrapShort = buildHazardWrap("s-hazards", 1);
 
 
 
@@ -1050,6 +1111,15 @@ function updateRepeatButtonVisibility(){
   repeatBtn.style.display = localStorage.getItem(lastSituationKey()) ? "block" : "none";
 }
 
+function getDeviceId(){
+  let id = localStorage.getItem("aicaddy_device_id");
+  if(!id){
+    id = Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,"0")).join("");
+    localStorage.setItem("aicaddy_device_id", id);
+  }
+  return id;
+}
+
 async function askAI(){
   errorBox.style.display = "none";
   hideResult();
@@ -1077,12 +1147,12 @@ async function askAI(){
     });
     payload.situation = {
       remaining_distance: dist,
-      lie: document.getElementById("l-lie").value,
+      lie: "指定なし",
       slope: document.getElementById("l-slope").value,
-      wind_direction: document.getElementById("l-wind-dir").value,
-      wind_strength: document.getElementById("l-wind-str").value,
-      green_size: document.getElementById("l-green-size").value,
-      pin_position: document.getElementById("l-pin-pos").value,
+      wind_direction: "指定なし",
+      wind_strength: "指定なし",
+      green_size: "指定なし",
+      pin_position: "指定なし",
       hazards
     };
   } else if(mode==="short"){
@@ -1102,10 +1172,10 @@ async function askAI(){
       pin_distance: dist,
       elevation: document.getElementById("s-elev").value,
       elevation_m: Number(document.getElementById("s-elev-m").value||0),
-      wind_direction: document.getElementById("s-wind-dir").value,
-      wind_strength: document.getElementById("s-wind-str").value,
+      wind_direction: "指定なし",
+      wind_strength: "指定なし",
       hazards,
-      green_size: document.getElementById("s-green-size").value,
+      green_size: "指定なし",
       pin_position: document.getElementById("s-pin-pos").value
     };
   } else {
@@ -1122,6 +1192,7 @@ async function askAI(){
   }
 
   if(getStoredAccessKey()) payload.accessKey = getStoredAccessKey();
+  payload.deviceId = getDeviceId();
 
   localStorage.setItem(lastSituationKey(), JSON.stringify(payload.situation));
   updateRepeatButtonVisibility();
@@ -1146,7 +1217,7 @@ async function askAI(){
     }
     showResult(data, payload);
   }catch(e){
-    showError("AIキャディの呼び出しに失敗しました: " + e.message + " (接続先: " + WORKER_URL + ")");
+    showError(e.message);
   }finally{
     askBtn.disabled = false;
     repeatBtn.disabled = false;
@@ -1249,7 +1320,7 @@ function applyHazardsToWrap(wrap, hazards, count){
 }
 function applyExtractedCourseData(data){
   if(mode === "long"){
-    if(data.distance) setRangeValue(document.getElementById("l-dist"), clampDist(data.distance, 100, 250));
+    if(data.distance) setRangeValue(document.getElementById("l-dist"), clampDist(data.distance, 30, 300));
     applyHazardsToWrap(hazardWrap, data.hazards || [], 3);
   } else if(mode === "short"){
     if(data.distance) setRangeValue(document.getElementById("s-dist"), clampDist(data.distance, 100, 220));
@@ -1536,6 +1607,59 @@ function showResult(data, payload){
     showBallOnDiagram(Math.min(landed, total*0.98), total);
   }
 }
+
+/* ---------- ボタン化 ---------- */
+const syncers = [];
+function toButtons(sel, cols, canClear){
+  const g = document.createElement("div");
+  g.className = "bgrp";
+  g.style.gridTemplateColumns = `repeat(${cols},minmax(0,1fr))`;
+  const list = [...sel.options].filter(o => o.value !== "");
+  list.forEach(o => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = o.text; b.dataset.v = o.value;
+    b.onclick = () => {
+      sel.value = (canClear && sel.value === o.value) ? "" : o.value;
+      sel.dispatchEvent(new Event("change", {bubbles:true}));
+    };
+    g.appendChild(b);
+  });
+  const sync = () => g.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === sel.value));
+  sel.addEventListener("change", sync);
+  sel.style.display = "none";
+  sel.after(g); sync();
+}
+toButtons(document.getElementById("l-slope"), 3);
+toButtons(document.getElementById("s-elev"), 3);
+toButtons(document.getElementById("s-elev-m"), 7);
+toButtons(document.getElementById("s-pin-pos"), 5);
+[hazardWrap, hazardWrapShort].forEach(w => {
+  w.querySelector(".label").textContent = "ハザード";
+  toButtons(w.querySelector(".hz-type"), 2, true);
+  const pos = w.querySelector(".hz-pos");
+  toButtons(pos, 4);
+  w.querySelector(".hz-dist-row").after(pos, pos.nextSibling);
+});
+
+document.querySelectorAll("[data-open]").forEach(btn => {
+  const name = btn.dataset.open;
+  const sec = document.getElementById(name + "-section");
+  const close = document.createElement("button");
+  close.type = "button"; close.className = "close-btn"; close.textContent = "✕ 閉じる";
+  close.onclick = () => sec.classList.remove("show");
+  sec.prepend(close);
+  btn.onclick = () => {
+    sec.classList.add("show");
+    document.getElementById(name + "-body").classList.add("open");
+    if(name === "records") renderRecordsList(searchRecords("", ""));
+  };
+});
+
+document.getElementById("code-btn").onclick = () => {
+  const panel = document.getElementById("unlock-panel");
+  panel.style.display = "block";
+  panel.scrollIntoView({block:"nearest"});
+};
 
 updateLockUI();
 renderDiagram();
